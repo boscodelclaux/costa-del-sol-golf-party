@@ -1,0 +1,10 @@
+# Sistema
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+
+# Capturas y temporales
+_preview*.png
+*.tmp
+edge_profile/

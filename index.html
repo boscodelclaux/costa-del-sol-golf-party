@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Costa del Sol Golf Party — Torneo de golf en la Costa del Sol</title>
+<meta name="description" content="Costa del Sol Golf Party, torneo de golf en la Costa del Sol organizado por JGolf18. Fotos de ediciones anteriores e información de la edición 2027." />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#DC3C2A;
+    --grey:#6E6F71;
+    --lime:#A6C947;
+    --teal:#2AA79B;
+    --ink:#15302E;
+    --ink-soft:#3c5350;
+    --sand:#F4EFE4;
+    --paper:#FBFAF6;
+    --line:#E6DFD0;
+    --grad:linear-gradient(90deg,var(--lime) 0%,#7bbf6f 45%,var(--teal) 100%);
+    --shadow:0 18px 50px -28px rgba(21,48,46,.45);
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:"Hanken Grotesk",system-ui,sans-serif;
+    font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Archivo",system-ui,sans-serif;line-height:1.02;margin:0;letter-spacing:-.01em;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:.78rem;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin:0 0 18px;
+  }
+  .btn{
+    display:inline-flex;align-items:center;gap:.55em;cursor:pointer;
+    font-family:"Archivo",sans-serif;font-weight:700;font-size:.95rem;
+    letter-spacing:.02em;text-decoration:none;border:none;border-radius:999px;
+    padding:14px 26px;transition:transform .18s ease,box-shadow .18s ease,background .18s ease;
+  }
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 12px 26px -12px rgba(220,60,42,.7);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(220,60,42,.85);}
+  .btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink);}
+  .btn-ghost:hover{background:var(--ink);color:var(--paper);transform:translateY(-2px);}
+
+  /* ---------- NAV ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(251,250,246,.86);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:104px;}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+  .nav-logo img{height:74px;width:auto;}
+  .nav-links{display:flex;align-items:center;gap:30px;}
+  .nav-links a{
+    text-decoration:none;font-family:"Archivo",sans-serif;font-weight:600;
+    font-size:.92rem;color:var(--ink-soft);position:relative;padding:4px 0;
+  }
+  .nav-links a:hover{color:var(--ink);}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--coral);transition:width .2s ease;}
+  .nav-links a:hover::after{width:100%;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+  .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.2s;}
+
+  /* ---------- equalizer bars (signature) ---------- */
+  .eq{display:flex;align-items:flex-end;gap:3px;height:46px;width:100%;overflow:hidden;}
+  .eq i{flex:1 1 auto;border-radius:3px 3px 0 0;min-width:3px;opacity:.92;
+        transform-origin:bottom;animation:pulse 1.8s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{transform:scaleY(.45);}50%{transform:scaleY(1);}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;overflow:hidden;padding:60px 0 0;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-bottom:54px;}
+  .hero-logo-card{
+    background:#fff;border:1px solid var(--line);border-radius:24px;
+    padding:46px 40px;box-shadow:var(--shadow);
+  }
+  .hero-logo-card img{margin:0 auto;width:100%;max-width:430px;}
+  .hero h1{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:900;text-transform:uppercase;}
+  .hero h1 .l1{color:var(--coral);display:block;font-size:.42em;letter-spacing:.04em;}
+  .hero h1 .l2{color:var(--ink);display:block;}
+  .hero h1 .l3{
+    display:block;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:30ch;margin:22px 0 14px;}
+  .hero .meta-line{
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--grey);margin:0 0 28px;
+    display:inline-flex;align-items:center;gap:10px;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:14px;}
+  .hero-eq{height:64px;}
+
+  /* ---------- SECTION SHELL ---------- */
+  section{padding:96px 0;}
+  .sec-head{max-width:640px;margin-bottom:48px;}
+  .sec-head h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;text-transform:uppercase;}
+  .sec-head p{color:var(--ink-soft);margin:16px 0 0;}
+  .divider-eq{height:14px;}
+
+  /* ---------- 2027 ---------- */
+  #edicion2027{background:var(--ink);color:#fff;position:relative;}
+  #edicion2027 .eyebrow{color:var(--lime);}
+  #edicion2027 .sec-head h2{color:#fff;}
+  #edicion2027 .sec-head p{color:#bcd0cd;}
+  .pending-banner{
+    display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 18px;
+    font-family:"Archivo",sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.06em;
+    text-transform:uppercase;color:#e9c9c2;margin-bottom:34px;
+  }
+  .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .fact{
+    background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
+    border-radius:18px;padding:26px 24px;min-height:168px;display:flex;flex-direction:column;
+  }
+  .fact .ico{font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;color:var(--teal);letter-spacing:.12em;}
+  .fact h3{font-size:1.15rem;font-weight:800;margin:14px 0 8px;text-transform:uppercase;color:#fff;}
+  .fact .val{
+    margin-top:auto;font-family:"Archivo",sans-serif;font-weight:600;font-size:.82rem;
+    letter-spacing:.05em;text-transform:uppercase;color:#9fb6b3;
+    border-top:1px dashed rgba(255,255,255,.22);padding-top:12px;
+  }
+  .twentyseven-foot{margin-top:36px;color:#bcd0cd;font-size:1.02rem;max-width:60ch;}
+  .twentyseven-foot strong{color:#fff;}
+
+  /* ---------- GALLERY ---------- */
+  .gallery{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+    grid-auto-rows:200px;
+  }
+  .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px;cursor:pointer;background:var(--sand);}
+  .gallery figure.tall{grid-row:span 2;}
+  .gallery figure.wide{grid-column:span 2;}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .gallery figure:hover img{transform:scale(1.06);}
+  .gallery figure::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,transparent 55%,rgba(21,48,46,.35));
+    opacity:0;transition:opacity .3s ease;
+  }
+  .gallery figure:hover::after{opacity:1;}
+  .credit{margin-top:24px;font-size:.85rem;color:var(--grey);font-family:"Archivo",sans-serif;letter-spacing:.04em;}
+
+  /* ---------- SPONSORS ---------- */
+  #patrocinadores{background:var(--sand);}
+  .sponsor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:8px;}
+  .sponsor-slot{
+    aspect-ratio:3/2;border:2px dashed #cdbfa6;border-radius:14px;background:#fff;
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    color:#b09a78;font-family:"Archivo",sans-serif;font-weight:600;font-size:.72rem;
+    letter-spacing:.1em;text-transform:uppercase;padding:10px;
+  }
+  .sponsor-note{margin-top:30px;color:var(--ink-soft);max-width:62ch;}
+  .sponsor-note a{color:var(--coral);font-weight:600;}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:#cdddd9;padding:60px 0 40px;}
+  .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;}
+  footer .brand{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.3rem;color:#fff;text-transform:uppercase;letter-spacing:.02em;}
+  footer a{color:#fff;}
+  .foot-meta{font-size:.9rem;color:#8fa9a5;margin-top:8px;}
+  .foot-eq{height:10px;margin-bottom:40px;}
+
+  /* ---------- LIGHTBOX ---------- */
+  .lb{position:fixed;inset:0;z-index:200;background:rgba(10,22,21,.92);display:none;align-items:center;justify-content:center;}
+  .lb.open{display:flex;}
+  .lb img{max-width:90vw;max-height:84vh;border-radius:8px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);}
+  .lb-btn{position:absolute;background:rgba(255,255,255,.12);border:none;color:#fff;cursor:pointer;
+          width:54px;height:54px;border-radius:50%;font-size:1.6rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+  .lb-btn:hover{background:rgba(255,255,255,.25);}
+  .lb-prev{left:24px;top:50%;transform:translateY(-50%);}
+  .lb-next{right:24px;top:50%;transform:translateY(-50%);}
+  .lb-close{top:22px;right:24px;width:46px;height:46px;font-size:1.3rem;}
+  .lb-count{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#cdddd9;font-family:"Archivo",sans-serif;font-size:.85rem;letter-spacing:.1em;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media(max-width:920px){
+    .hero-grid{grid-template-columns:1fr;gap:36px;}
+    .hero-logo-card{order:-1;}
+    .facts{grid-template-columns:repeat(2,1fr);}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .sponsor-grid{grid-template-columns:repeat(3,1fr);}
+  }
+  @media(max-width:680px){
+    body{font-size:17px;}
+    .nav-links{position:fixed;inset:104px 0 auto 0;flex-direction:column;background:var(--paper);
+      border-bottom:1px solid var(--line);padding:18px 24px;gap:18px;display:none;}
+    .nav-links.show{display:flex;}
+    .nav-toggle{display:block;}
+    section{padding:68px 0;}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px;}
+    .gallery figure.wide{grid-column:span 2;}
+    .sponsor-grid{grid-template-columns:repeat(2,1fr);}
+    .lb-prev{left:8px;}.lb-next{right:8px;}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .eq i{animation:none;transform:scaleY(.8);}
+    .gallery img{transition:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-logo" href="#top" aria-label="Costa del Sol Golf Party — inicio">
+      <img src="assets/logo.png" alt="Costa del Sol Golf Party" />
+    </a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links">
+      <a href="#edicion2027">Edición 2027</a>
+      <a href="#galeria">Ediciones anteriores</a>
+      <a href="#patrocinadores">Patrocinadores</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Torneo de golf · Costa del Sol</p>
+        <h1>
+          <span class="l1">Costa del Sol</span>
+          <span class="l2">Golf</span>
+          <span class="l3">Party</span>
+        </h1>
+        <p class="lead">Golf en la Costa del Sol, con el ambiente del torneo dentro y fuera del campo.</p>
+        <p class="meta-line"><span class="dot"></span> Edición 2027 · fechas por confirmar</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#edicion2027">Edición 2027</a>
+          <a class="btn btn-ghost" href="#galeria">Ver fotos</a>
+        </div>
+      </div>
+      <div class="hero-logo-card">
+        <img src="assets/logo.png" alt="Logotipo del torneo Costa del Sol Golf Party" />
+      </div>
+    </div>
+    <div class="wrap"><div class="eq hero-eq" data-eq="64" aria-hidden="true"></div></div>
+  </section>
+
+  <!-- EDICIÓN 2027 -->
+  <section id="edicion2027">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Edición 2027</p>
+        <h2>La próxima cita</h2>
+        <p>Estamos cerrando los detalles de la edición 2027. En cuanto estén confirmados, los publicamos aquí.</p>
+      </div>
+      <span class="pending-banner"><span class="dot"></span> Información por confirmar</span>
+      <div class="facts">
+        <div class="fact"><span class="ico">01</span><h3>Fechas</h3><span class="val">Por confirmar</span></div>
+        <div class="fact"><span class="ico">02</span><h3>Sede</h3><span class="val">Por confirmar</span></div>
+        <div class="fact"><span class="ico">03</span><h3>Horario</h3><span class="val">Por confirmar</span></div>
+        <div class="fact"><span class="ico">04</span><h3>Formato e inscripción</h3><span class="val">Por confirmar</span></div>
+      </div>
+      <p class="twentyseven-foot">¿Quieres recibir las fechas en cuanto se confirmen? Escríbenos a <a href="mailto:info@jgolf18.com" style="color:#fff;"><strong>info@jgolf18.com</strong></a> y te avisamos.</p>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section id="galeria">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Ediciones anteriores</p>
+        <h2>El torneo, edición tras edición</h2>
+        <p>Una selección de imágenes de las ediciones celebradas hasta ahora.</p>
+      </div>
+      <div class="divider-eq eq" data-eq="40" aria-hidden="true"></div>
+      <div class="gallery" id="gallery"><!-- JS rellena las fotos --></div>
+      <p class="credit">Fotografías: © Luis Corralo</p>
+    </div>
+  </section>
+
+  <!-- PATROCINADORES -->
+  <section id="patrocinadores">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Patrocinadores</p>
+        <h2>Con el apoyo de</h2>
+        <p>Espacio reservado para las marcas que acompañan al torneo.</p>
+      </div>
+      <div class="sponsor-grid">
+        <div class="sponsor-slot">Espacio<br>patrocinador</div>
+        <div class="sponsor-slot">Espacio<br>patrocinador</div>
+        <div class="sponsor-slot">Espacio<br>patrocinador</div>
+        <div class="sponsor-slot">Espacio<br>patrocinador</div>
+        <div class="sponsor-slot">Espacio<br>patrocinador</div>
+      </div>
+      <p class="sponsor-note">¿Te interesa asociar tu marca al Costa del Sol Golf Party? Escríbenos a <a href="#contacto">contacto</a> y lo vemos.</p>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-eq eq" data-eq="44" aria-hidden="true"></div>
+    <div class="foot-grid">
+      <div>
+        <div class="brand">Costa del Sol Golf Party</div>
+        <p class="foot-meta">Torneo de golf en la Costa del Sol.<br>Organiza JGolf18.</p>
+      </div>
+      <div>
+        <p class="foot-meta">Contacto<br><a href="mailto:info@jgolf18.com">info@jgolf18.com</a><br>[teléfono pendiente]</p>
+      </div>
+      <div>
+        <p class="foot-meta">Fotografías: © Luis Corralo<br>&copy; <span id="year"></span> Costa del Sol Golf Party</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Galería de fotos">
+  <button class="lb-btn lb-close" aria-label="Cerrar">&times;</button>
+  <button class="lb-btn lb-prev" aria-label="Anterior">&#8249;</button>
+  <img id="lb-img" src="" alt="" />
+  <button class="lb-btn lb-next" aria-label="Siguiente">&#8250;</button>
+  <div class="lb-count" id="lb-count"></div>
+</div>
+
+<script>
+  // ----- year -----
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ----- equalizer bars (signature, lime -> teal) -----
+  function lerp(a,b,t){return Math.round(a+(b-a)*t);}
+  function gradColor(t){ // lime #A6C947 -> teal #2AA79B
+    return 'rgb('+lerp(166,42,t)+','+lerp(201,167,t)+','+lerp(71,155,t)+')';
+  }
+  document.querySelectorAll('.eq').forEach(function(eq){
+    var n = 64;
+    for(var i=0;i<n;i++){
+      var bar=document.createElement('i');
+      var t=i/(n-1);
+      bar.style.background=gradColor(t);
+      var h=30+Math.abs(Math.sin(i*0.9))*70; // 30%..100% baseline
+      bar.style.height=h+'%';
+      bar.style.animationDelay=(i*0.045).toFixed(2)+'s';
+      bar.style.animationDuration=(1.4+(i%5)*0.18).toFixed(2)+'s';
+      eq.appendChild(bar);
+    }
+  });
+
+  // ----- gallery -----
+  var TOTAL = 14;
+  var layout = ['wide','','tall','','','wide','','','tall','','','wide','',''];
+  var gal = document.getElementById('gallery');
+  var items = [];
+  for(var i=1;i<=TOTAL;i++){
+    var num = ('0'+i).slice(-2);
+    var full='assets/photos/foto-'+num+'.jpg';
+    var thumb='assets/photos/thumb/foto-'+num+'.jpg';
+    items.push(full);
+    var fig=document.createElement('figure');
+    if(layout[i-1]) fig.className=layout[i-1];
+    fig.setAttribute('data-index',i-1);
+    var img=document.createElement('img');
+    img.src=thumb; img.loading='lazy';
+    img.alt='Costa del Sol Golf Party — foto '+i;
+    fig.appendChild(img);
+    gal.appendChild(fig);
+  }
+
+  // ----- lightbox -----
+  var lb=document.getElementById('lightbox');
+  var lbImg=document.getElementById('lb-img');
+  var lbCount=document.getElementById('lb-count');
+  var cur=0;
+  function show(i){
+    cur=(i+items.length)%items.length;
+    lbImg.src=items[cur];
+    lbImg.alt='Costa del Sol Golf Party — foto '+(cur+1);
+    lbCount.textContent=(cur+1)+' / '+items.length;
+  }
+  function open(i){show(i);lb.classList.add('open');document.body.style.overflow='hidden';}
+  function close(){lb.classList.remove('open');document.body.style.overflow='';}
+  gal.addEventListener('click',function(e){
+    var fig=e.target.closest('figure'); if(!fig)return;
+    open(parseInt(fig.getAttribute('data-index'),10));
+  });
+  document.querySelector('.lb-close').addEventListener('click',close);
+  document.querySelector('.lb-prev').addEventListener('click',function(){show(cur-1);});
+  document.querySelector('.lb-next').addEventListener('click',function(){show(cur+1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)close();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    if(e.key==='ArrowRight')show(cur+1);
+    if(e.key==='ArrowLeft')show(cur-1);
+  });
+
+  // ----- mobile nav -----
+  var toggle=document.querySelector('.nav-toggle');
+  var links=document.querySelector('.nav-links');
+  toggle.addEventListener('click',function(){
+    var open=links.classList.toggle('show');
+    toggle.setAttribute('aria-expanded',open);
+  });
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('show');});
+</script>
+</body>
+</html>
