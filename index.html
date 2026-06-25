@@ -136,13 +136,10 @@
 
   /* ---------- GALLERY ---------- */
   .gallery{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
-    grid-auto-rows:200px;
+    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;
   }
-  .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px;cursor:pointer;background:var(--sand);}
-  .gallery figure.tall{grid-row:span 2;}
-  .gallery figure.wide{grid-column:span 2;}
-  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease;}
+  .gallery figure{margin:0;position:relative;overflow:hidden;border-radius:14px;cursor:pointer;background:var(--sand);aspect-ratio:3/2;}
+  .gallery img{width:100%;height:100%;object-fit:contain;transition:transform .5s ease;}
   .gallery figure:hover img{transform:scale(1.06);}
   .gallery figure::after{
     content:"";position:absolute;inset:0;
@@ -189,7 +186,7 @@
     .hero-grid{grid-template-columns:1fr;gap:36px;}
     .hero-logo-card{order:-1;}
     .facts{grid-template-columns:repeat(2,1fr);}
-    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:170px;}
+    .gallery{grid-template-columns:repeat(2,1fr);}
     .sponsor-grid{grid-template-columns:repeat(3,1fr);}
   }
   @media(max-width:680px){
@@ -199,8 +196,7 @@
     .nav-links.show{display:flex;}
     .nav-toggle{display:block;}
     section{padding:68px 0;}
-    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:140px;}
-    .gallery figure.wide{grid-column:span 2;}
+    .gallery{grid-template-columns:1fr;}
     .sponsor-grid{grid-template-columns:repeat(2,1fr);}
     .lb-prev{left:8px;}.lb-next{right:8px;}
   }
@@ -363,7 +359,6 @@
 
   // ----- gallery -----
   var TOTAL = 14;
-  var layout = ['wide','','tall','','','wide','','','tall','','','wide','',''];
   var gal = document.getElementById('gallery');
   var items = [];
   for(var i=1;i<=TOTAL;i++){
@@ -372,7 +367,6 @@
     var thumb='assets/photos/thumb/foto-'+num+'.jpg';
     items.push(full);
     var fig=document.createElement('figure');
-    if(layout[i-1]) fig.className=layout[i-1];
     fig.setAttribute('data-index',i-1);
     var img=document.createElement('img');
     img.src=thumb; img.loading='lazy';
