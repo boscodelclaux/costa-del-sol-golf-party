@@ -8,3 +8,24 @@ Desktop.ini
 _preview*.png
 *.tmp
 edge_profile/
+_tmp-*.pdf
+__logos.html
+
+# Entorno de Claude e instrucciones (no son parte de la web)
+.claude/
+CLAUDE.md
+SKILL.md
+
+# Material fuente y originales pesados en la raíz (no se publican)
+/Patrocinadores/
+/site/
+/*.mp4
+/*.jpeg
+/*.JPG
+/*.PNG
+/CSOL_GolfParty.pdf
+/Costa del Sol Golf Party logo horizontal.jpg
+
+# Assets descartados / no usados en la web
+/assets/paisaje-campo-golf.png
+/assets/video/costa-del-sol-golf-party.mp4

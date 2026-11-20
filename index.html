@@ -56,18 +56,21 @@
     background:rgba(251,250,246,.86);backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
-  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:104px;}
-  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
-  .nav-logo img{height:74px;width:auto;}
-  .nav-links{display:flex;align-items:center;gap:30px;}
-  .nav-links a{
+  .nav-inner{display:flex;align-items:center;gap:18px;height:104px;}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0;}
+  .nav-logo img{height:62px;width:auto;}
+  .nav-links{display:flex;align-items:center;gap:30px;margin-left:auto;}
+  .nav-links a:not(.btn){
     text-decoration:none;font-family:"Archivo",sans-serif;font-weight:600;
     font-size:.92rem;color:var(--ink-soft);position:relative;padding:4px 0;
   }
-  .nav-links a:hover{color:var(--ink);}
-  .nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--coral);transition:width .2s ease;}
-  .nav-links a:hover::after{width:100%;}
-  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+  .nav-links a:not(.btn):hover{color:var(--ink);}
+  .nav-links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-2px;height:2px;width:0;background:var(--coral);transition:width .2s ease;}
+  .nav-links a:not(.btn):hover::after{width:100%;}
+  .nav-cta{flex-shrink:0;white-space:nowrap;padding:12px 24px;font-size:.92rem;box-shadow:0 10px 22px -10px rgba(220,60,42,.75);}
+  .nav-cta .cta-sm{display:none;}
+  .nav-cta-menu{display:none;}
+  .nav-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;flex-shrink:0;}
   .nav-toggle span{display:block;width:24px;height:2px;background:var(--ink);margin:5px 0;transition:.2s;}
 
   /* ---------- equalizer bars (signature) ---------- */
@@ -77,29 +80,36 @@
   @keyframes pulse{0%,100%{transform:scaleY(.45);}50%{transform:scaleY(1);}}
 
   /* ---------- HERO ---------- */
-  .hero{position:relative;overflow:hidden;padding:60px 0 0;}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-bottom:54px;}
-  .hero-logo-card{
-    background:#fff;border:1px solid var(--line);border-radius:24px;
-    padding:46px 40px;box-shadow:var(--shadow);
+  .hero{position:relative;overflow:hidden;min-height:90vh;display:flex;align-items:center;padding:0;}
+  .hero-bg{position:absolute;inset:0;z-index:0;background:#0a1615;}
+  .hero-bg video{width:100%;height:100%;object-fit:cover;display:block;}
+  .hero-bg::after{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg,rgba(10,22,21,.45) 0%,rgba(10,22,21,.28) 38%,rgba(10,22,21,.85) 100%),
+      linear-gradient(90deg,rgba(10,22,21,.55) 0%,rgba(10,22,21,0) 62%);
   }
-  .hero-logo-card img{margin:0 auto;width:100%;max-width:430px;}
-  .hero h1{font-size:clamp(2.6rem,6vw,4.3rem);font-weight:900;text-transform:uppercase;}
+  .hero-inner{position:relative;z-index:2;width:100%;padding-top:140px;padding-bottom:70px;}
+  .hero-text{max-width:640px;}
+  .hero .eyebrow{color:var(--lime);}
+  .hero h1{font-size:clamp(2.8rem,7vw,4.8rem);font-weight:900;text-transform:uppercase;text-shadow:0 6px 30px rgba(0,0,0,.35);}
   .hero h1 .l1{color:var(--coral);display:block;font-size:.42em;letter-spacing:.04em;}
-  .hero h1 .l2{color:var(--ink);display:block;}
+  .hero h1 .l2{color:#fff;display:block;}
   .hero h1 .l3{
     display:block;
     background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
-  .hero p.lead{font-size:1.18rem;color:var(--ink-soft);max-width:30ch;margin:22px 0 14px;}
+  .hero p.lead{font-size:1.22rem;color:#eef3f1;max-width:34ch;margin:22px 0 14px;text-shadow:0 2px 16px rgba(0,0,0,.4);}
   .hero .meta-line{
     font-family:"Archivo",sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.04em;
-    text-transform:uppercase;color:var(--grey);margin:0 0 28px;
+    text-transform:uppercase;color:#cdddd9;margin:0 0 28px;
     display:inline-flex;align-items:center;gap:10px;
   }
+  .hero .btn-ghost{color:#fff;border-color:rgba(255,255,255,.7);}
+  .hero .btn-ghost:hover{background:#fff;color:var(--ink);border-color:#fff;}
   .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;}
   .hero-cta{display:flex;flex-wrap:wrap;gap:14px;}
-  .hero-eq{height:64px;}
+  .hero-eq{height:54px;margin-top:48px;max-width:560px;opacity:.92;}
 
   /* ---------- SECTION SHELL ---------- */
   section{padding:96px 0;}
@@ -108,17 +118,42 @@
   .sec-head p{color:var(--ink-soft);margin:16px 0 0;}
   .divider-eq{height:14px;}
 
+  /* ---------- STATS / CIFRAS ---------- */
+  .stats .sec-head{margin-bottom:36px;}
+  .stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .stat{
+    background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);
+    padding:48px 30px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px;
+  }
+  .stat-num{
+    font-family:"Archivo",sans-serif;font-weight:900;line-height:1;letter-spacing:-.02em;
+    font-size:clamp(2.8rem,6vw,4rem);
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .stat-label{color:var(--ink-soft);font-size:1.02rem;max-width:26ch;}
+
   /* ---------- 2027 ---------- */
   #edicion2027{background:var(--ink);color:#fff;position:relative;}
   #edicion2027 .eyebrow{color:var(--lime);}
   #edicion2027 .sec-head h2{color:#fff;}
   #edicion2027 .sec-head p{color:#bcd0cd;}
+  #edicion2027 .big-date{
+    font-family:"Archivo",sans-serif;font-weight:900;text-transform:uppercase;
+    line-height:1;letter-spacing:-.01em;font-size:clamp(2.3rem,6vw,4rem);
+    margin:18px 0 6px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  #edicion2027 .date-sub{
+    font-family:"Archivo",sans-serif;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    font-size:.95rem;color:#cdddd9;margin:0;
+  }
   .pending-banner{
     display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);
     border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 18px;
     font-family:"Archivo",sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.06em;
     text-transform:uppercase;color:#e9c9c2;margin-bottom:34px;
   }
+  .pending-banner.open{color:#d7ecac;border-color:rgba(166,201,71,.4);background:rgba(166,201,71,.12);}
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
   .fact{
     background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
@@ -131,6 +166,9 @@
     letter-spacing:.05em;text-transform:uppercase;color:#9fb6b3;
     border-top:1px dashed rgba(255,255,255,.22);padding-top:12px;
   }
+  a.fact{text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;}
+  a.fact:hover{transform:translateY(-3px);border-color:var(--teal);background:rgba(42,167,155,.10);}
+  a.fact .val{color:var(--lime);border-top-color:rgba(166,201,71,.4);display:inline-flex;align-items:center;gap:8px;}
   .twentyseven-foot{margin-top:36px;color:#bcd0cd;font-size:1.02rem;max-width:60ch;}
   .twentyseven-foot strong{color:#fff;}
 
@@ -147,17 +185,17 @@
     opacity:0;transition:opacity .3s ease;
   }
   .gallery figure:hover::after{opacity:1;}
-  .credit{margin-top:24px;font-size:.85rem;color:var(--grey);font-family:"Archivo",sans-serif;letter-spacing:.04em;}
+  .credit-row{margin-top:24px;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 18px;}
+  .credit{margin:0;font-size:.85rem;color:var(--grey);font-family:"Archivo",sans-serif;letter-spacing:.04em;}
 
   /* ---------- SPONSORS ---------- */
   #patrocinadores{background:var(--sand);}
-  .sponsor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:8px;}
+  .sponsor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px;}
   .sponsor-slot{
-    aspect-ratio:3/2;border:2px dashed #cdbfa6;border-radius:14px;background:#fff;
-    display:flex;align-items:center;justify-content:center;text-align:center;
-    color:#b09a78;font-family:"Archivo",sans-serif;font-weight:600;font-size:.72rem;
-    letter-spacing:.1em;text-transform:uppercase;padding:10px;
+    aspect-ratio:3/2;border:1px solid var(--line);border-radius:14px;background:#fff;
+    display:flex;align-items:center;justify-content:center;padding:22px;
   }
+  .sponsor-slot img{max-width:100%;max-height:100%;object-fit:contain;}
   .sponsor-note{margin-top:30px;color:var(--ink-soft);max-width:62ch;}
   .sponsor-note a{color:var(--coral);font-weight:600;}
 
@@ -165,7 +203,8 @@
   footer{background:var(--ink);color:#cdddd9;padding:60px 0 40px;}
   .foot-grid{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;}
   footer .brand{font-family:"Archivo",sans-serif;font-weight:900;font-size:1.3rem;color:#fff;text-transform:uppercase;letter-spacing:.02em;}
-  footer a{color:#fff;}
+  footer a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4);transition:color .2s ease,text-decoration-color .2s ease;}
+  footer a:hover{color:var(--lime);text-decoration-color:var(--lime);}
   .foot-meta{font-size:.9rem;color:#8fa9a5;margin-top:8px;}
   .foot-eq{height:10px;margin-bottom:40px;}
 
@@ -181,24 +220,61 @@
   .lb-close{top:22px;right:24px;width:46px;height:46px;font-size:1.3rem;}
   .lb-count{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#cdddd9;font-family:"Archivo",sans-serif;font-size:.85rem;letter-spacing:.1em;}
 
+  /* ---------- REVEAL (aparición al hacer scroll) ---------- */
+  .reveal{
+    opacity:0;transform:translateY(26px);
+    transition:opacity .6s cubic-bezier(.22,.61,.36,1),transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .reveal.in{opacity:1;transform:none;}
+
   /* ---------- RESPONSIVE ---------- */
   @media(max-width:920px){
-    .hero-grid{grid-template-columns:1fr;gap:36px;}
-    .hero-logo-card{order:-1;}
     .facts{grid-template-columns:repeat(2,1fr);}
     .gallery{grid-template-columns:repeat(2,1fr);}
-    .sponsor-grid{grid-template-columns:repeat(3,1fr);}
+    .sponsor-grid{grid-template-columns:repeat(2,1fr);}
+  }
+  /* --- la cabecera colapsa a menú hamburguesa --- */
+  @media(max-width:860px){
+    .nav-inner{height:84px;}
+    .nav-links{
+      position:fixed;inset:84px 0 auto 0;flex-direction:column;align-items:stretch;margin:0;
+      background:var(--paper);border-bottom:1px solid var(--line);box-shadow:var(--shadow);
+      padding:14px 22px 22px;gap:4px;display:none;max-height:calc(100vh - 84px);overflow:auto;
+    }
+    .nav-links.show{display:flex;}
+    .nav-links a:not(.btn){font-size:1.08rem;padding:15px 4px;border-bottom:1px solid var(--line);}
+    .nav-cta-menu{display:flex;justify-content:center;margin-top:14px;padding:16px;font-size:1.02rem;}
+    .nav-toggle{display:block;}
+    .nav-logo img{height:48px;}
+    .nav-cta{margin-left:auto;}
   }
   @media(max-width:680px){
     body{font-size:17px;}
-    .nav-links{position:fixed;inset:104px 0 auto 0;flex-direction:column;background:var(--paper);
-      border-bottom:1px solid var(--line);padding:18px 24px;gap:18px;display:none;}
-    .nav-links.show{display:flex;}
-    .nav-toggle{display:block;}
-    section{padding:68px 0;}
+    .nav-inner{height:70px;gap:10px;}
+    .nav-links{inset:70px 0 auto 0;max-height:calc(100vh - 70px);}
+    .nav-logo img{height:36px;}
+    .nav-cta{padding:10px 16px;font-size:.88rem;box-shadow:0 8px 18px -8px rgba(220,60,42,.8);}
+    .nav-cta .cta-lg{display:none;}
+    .nav-cta .cta-sm{display:inline;}
+    .hero{min-height:88vh;}
+    .hero-inner{padding-top:40px;padding-bottom:44px;}
+    .hero h1{font-size:clamp(2.6rem,12vw,3.4rem);}
+    .hero p.lead{font-size:1.08rem;max-width:90%;}
+    .hero-eq{margin-top:34px;}
+    section{padding:60px 0;}
+    .sec-head{margin-bottom:34px;}
     .gallery{grid-template-columns:1fr;}
     .sponsor-grid{grid-template-columns:repeat(2,1fr);}
+    .stat-grid{grid-template-columns:1fr;}
+    .stat{padding:36px 24px;}
+    .facts{grid-template-columns:1fr;}
+    .fact{min-height:0;}
+    .foot-grid{gap:28px;}
     .lb-prev{left:8px;}.lb-next{right:8px;}
+  }
+  @media(max-width:380px){
+    .nav-logo img{height:32px;}
+    .nav-cta{padding:9px 13px;font-size:.82rem;}
   }
   @media(prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
@@ -212,17 +288,19 @@
 <header class="nav">
   <div class="wrap nav-inner">
     <a class="nav-logo" href="#top" aria-label="Costa del Sol Golf Party — inicio">
-      <img src="assets/logo.png" alt="Costa del Sol Golf Party" />
+      <img src="assets/logo-horizontal.png" alt="Costa del Sol Golf Party" />
     </a>
-    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
-      <span></span><span></span><span></span>
-    </button>
     <nav class="nav-links">
       <a href="#edicion2027">Edición 2027</a>
       <a href="#galeria">Ediciones anteriores</a>
       <a href="#patrocinadores">Patrocinadores</a>
       <a href="#contacto">Contacto</a>
+      <a class="btn btn-primary nav-cta-menu" href="inscripcion.html">Inscripción aquí</a>
     </nav>
+    <a class="btn btn-primary nav-cta" href="inscripcion.html"><span class="cta-lg">Inscripción aquí</span><span class="cta-sm">Inscríbete</span></a>
+    <button class="nav-toggle" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
 
@@ -230,7 +308,12 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="wrap hero-grid">
+    <div class="hero-bg" aria-hidden="true">
+      <video autoplay muted loop playsinline preload="auto" poster="assets/video/poster.jpg">
+        <source src="assets/video/hero-loop.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="wrap hero-inner">
       <div class="hero-text">
         <p class="eyebrow">Torneo de golf · Costa del Sol</p>
         <h1>
@@ -239,17 +322,14 @@
           <span class="l3">Party</span>
         </h1>
         <p class="lead">Golf en la Costa del Sol, con el ambiente del torneo dentro y fuera del campo.</p>
-        <p class="meta-line"><span class="dot"></span> Edición 2027 · fechas por confirmar</p>
+        <p class="meta-line"><span class="dot"></span> Edición 2027 · 8 de marzo · Centro Nacional de Golf</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#edicion2027">Edición 2027</a>
           <a class="btn btn-ghost" href="#galeria">Ver fotos</a>
         </div>
       </div>
-      <div class="hero-logo-card">
-        <img src="assets/logo.png" alt="Logotipo del torneo Costa del Sol Golf Party" />
-      </div>
+      <div class="eq hero-eq" data-eq="64" aria-hidden="true"></div>
     </div>
-    <div class="wrap"><div class="eq hero-eq" data-eq="64" aria-hidden="true"></div></div>
   </section>
 
   <!-- EDICIÓN 2027 -->
@@ -258,16 +338,41 @@
       <div class="sec-head">
         <p class="eyebrow">Edición 2027</p>
         <h2>La próxima cita</h2>
-        <p>Estamos cerrando los detalles de la edición 2027. En cuanto estén confirmados, los publicamos aquí.</p>
+        <p class="big-date">8 de marzo de 2027</p>
+        <p class="date-sub">Centro Nacional de Golf · de 11:00 a 23:00</p>
       </div>
-      <span class="pending-banner"><span class="dot"></span> Información por confirmar</span>
+      <span class="pending-banner open"><span class="dot"></span> Inscripción abierta · plazas limitadas</span>
       <div class="facts">
-        <div class="fact"><span class="ico">01</span><h3>Fechas</h3><span class="val">Por confirmar</span></div>
-        <div class="fact"><span class="ico">02</span><h3>Sede</h3><span class="val">Por confirmar</span></div>
-        <div class="fact"><span class="ico">03</span><h3>Horario</h3><span class="val">Por confirmar</span></div>
-        <div class="fact"><span class="ico">04</span><h3>Formato e inscripción</h3><span class="val">Por confirmar</span></div>
+        <div class="fact"><span class="ico">01</span><h3>Fecha</h3><span class="val">8 de marzo de 2027</span></div>
+        <div class="fact"><span class="ico">02</span><h3>Sede</h3><span class="val">Centro Nacional de Golf</span></div>
+        <div class="fact"><span class="ico">03</span><h3>Horario</h3><span class="val">11:00 – 23:00</span></div>
+        <a class="fact" href="inscripcion.html"><span class="ico">04</span><h3>Formato e inscripción</h3><span class="val">Plazas limitadas · Inscríbete →</span></a>
       </div>
-      <p class="twentyseven-foot">¿Quieres recibir las fechas en cuanto se confirmen? Escríbenos a <a href="mailto:info@jgolf18.com" style="color:#fff;"><strong>info@jgolf18.com</strong></a> y te avisamos.</p>
+      <p class="twentyseven-foot">¿Dudas con la inscripción? Escríbenos a <a href="mailto:info@jgolf18.com" style="color:#fff;"><strong>info@jgolf18.com</strong></a>.</p>
+    </div>
+  </section>
+
+  <!-- CIFRAS / EDICIÓN 2026 -->
+  <section id="cifras" class="stats">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="eyebrow">Edición 2026</p>
+        <h2>La última edición, en cifras</h2>
+      </div>
+      <div class="stat-grid">
+        <div class="stat">
+          <div class="stat-num" data-count="1700" data-prefix="+">+0</div>
+          <div class="stat-label">Participantes</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="12" data-suffix=" h">0 h</div>
+          <div class="stat-label">de evento ininterrumpido</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num" data-count="90" data-prefix="+">+0</div>
+          <div class="stat-label">drivers, wedges y putters en premios y sorteos</div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -281,7 +386,10 @@
       </div>
       <div class="divider-eq eq" data-eq="40" aria-hidden="true"></div>
       <div class="gallery" id="gallery"><!-- JS rellena las fotos --></div>
-      <p class="credit">Fotografías: © Luis Corralo</p>
+      <div class="credit-row">
+        <p class="credit">Fotografías: © Luis Corralo</p>
+        <p class="credit">© Isabel Morro</p>
+      </div>
     </div>
   </section>
 
@@ -291,14 +399,13 @@
       <div class="sec-head">
         <p class="eyebrow">Patrocinadores</p>
         <h2>Con el apoyo de</h2>
-        <p>Espacio reservado para las marcas que acompañan al torneo.</p>
+        <p>Las instituciones y marcas que apoyan el torneo.</p>
       </div>
       <div class="sponsor-grid">
-        <div class="sponsor-slot">Espacio<br>patrocinador</div>
-        <div class="sponsor-slot">Espacio<br>patrocinador</div>
-        <div class="sponsor-slot">Espacio<br>patrocinador</div>
-        <div class="sponsor-slot">Espacio<br>patrocinador</div>
-        <div class="sponsor-slot">Espacio<br>patrocinador</div>
+        <div class="sponsor-slot"><img src="assets/patrocinadores/costa-del-golf.svg" alt="Costa del Golf" loading="lazy" /></div>
+        <div class="sponsor-slot"><img src="assets/patrocinadores/benahavis.svg" alt="Ayuntamiento de Benahavís" loading="lazy" /></div>
+        <div class="sponsor-slot"><img src="assets/patrocinadores/mancomunidad.jpg" alt="Mancomunidad de Municipios Costa del Sol Occidental" loading="lazy" /></div>
+        <div class="sponsor-slot"><img src="assets/patrocinadores/marbella-deportes.jpg" alt="Excmo. Ayuntamiento de Marbella — Deportes" loading="lazy" /></div>
       </div>
       <p class="sponsor-note">¿Te interesa asociar tu marca al Costa del Sol Golf Party? Escríbenos a <a href="#contacto">contacto</a> y lo vemos.</p>
     </div>
@@ -316,10 +423,10 @@
         <p class="foot-meta">Torneo de golf en la Costa del Sol.<br>Organiza JGolf18.</p>
       </div>
       <div>
-        <p class="foot-meta">Contacto<br><a href="mailto:info@jgolf18.com">info@jgolf18.com</a><br>[teléfono pendiente]</p>
+        <p class="foot-meta">Contacto<br><a href="mailto:info@jgolf18.com">info@jgolf18.com</a><br><a href="tel:+34661366032">661 366 032</a></p>
       </div>
       <div>
-        <p class="foot-meta">Fotografías: © Luis Corralo<br>&copy; <span id="year"></span> Costa del Sol Golf Party</p>
+        <p class="foot-meta">Fotografías: © Luis Corralo e Isabel Morro<br>&copy; <span id="year"></span> Costa del Sol Golf Party</p>
       </div>
     </div>
   </div>
@@ -402,6 +509,86 @@
     if(e.key==='ArrowRight')show(cur+1);
     if(e.key==='ArrowLeft')show(cur-1);
   });
+
+  // ----- count-up cifras -----
+  (function(){
+    var grid=document.querySelector('.stat-grid');
+    if(!grid)return;
+    var nums=grid.querySelectorAll('.stat-num');
+    if(!nums.length)return;
+    function render(el,val){
+      var prefix=el.getAttribute('data-prefix')||'';
+      var suffix=el.getAttribute('data-suffix')||'';
+      el.textContent=prefix+Math.round(val)+suffix;
+    }
+    function run(el){
+      var target=parseFloat(el.getAttribute('data-count'))||0;
+      var dur=1500,start=null;
+      function step(ts){
+        if(start===null)start=ts;
+        var p=Math.min((ts-start)/dur,1);
+        var eased=1-Math.pow(1-p,3);
+        render(el,target*eased);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+    var done=false;
+    function maybeRun(){
+      if(done)return;
+      var r=grid.getBoundingClientRect();
+      var vh=window.innerHeight||document.documentElement.clientHeight;
+      // dispara cuando el bloque asoma ~15% por la parte de abajo de la pantalla
+      if(r.top<vh*0.85&&r.bottom>0){
+        done=true;
+        nums.forEach(function(el){run(el);});
+        window.removeEventListener('scroll',maybeRun);
+        window.removeEventListener('resize',maybeRun);
+      }
+    }
+    window.addEventListener('scroll',maybeRun,{passive:true});
+    window.addEventListener('resize',maybeRun);
+    maybeRun(); // por si la sección ya es visible al cargar
+  })();
+
+  // ----- reveal: aparición al hacer scroll -----
+  (function(){
+    // grupos a animar: [selector, escalonado]
+    var groups=[
+      ['.sec-head', false],
+      ['.fact', true],
+      ['.stat', true],
+      ['.gallery figure', true],
+      ['.sponsor-slot', true]
+    ];
+    var all=[];
+    groups.forEach(function(g){
+      Array.prototype.forEach.call(document.querySelectorAll(g[0]),function(el,i){
+        el.classList.add('reveal');
+        if(g[1])el.style.transitionDelay=((i%4)*70)+'ms';
+        all.push(el);
+      });
+    });
+    if(!all.length)return;
+    function check(){
+      var vh=window.innerHeight||document.documentElement.clientHeight;
+      var rest=[];
+      all.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        // revela en cuanto su parte superior cruza el umbral (o ya ha pasado): a prueba de scrolls rápidos
+        if(r.top<vh*0.88)el.classList.add('in');
+        else rest.push(el);
+      });
+      all=rest;
+      if(!all.length){
+        window.removeEventListener('scroll',check);
+        window.removeEventListener('resize',check);
+      }
+    }
+    window.addEventListener('scroll',check,{passive:true});
+    window.addEventListener('resize',check);
+    check(); // marca de forma síncrona lo que ya es visible (sin parpadeo)
+  })();
 
   // ----- mobile nav -----
   var toggle=document.querySelector('.nav-toggle');

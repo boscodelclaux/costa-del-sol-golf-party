@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Inscripción · Costa del Sol Golf Party 2027</title>
+<meta name="description" content="Formulario de inscripción al Costa del Sol Golf Party — edición 2027. 8 de marzo de 2027 en el Centro Nacional de Golf, de 11:00 a 23:00." />
+<link rel="icon" type="image/png" href="assets/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --coral:#DC3C2A;--teal:#2AA79B;--lime:#A6C947;--ink:#15302E;--ink-soft:#3c5350;
+    --paper:#FBFAF6;--line:#E6DFD0;--grad:linear-gradient(90deg,var(--lime) 0%,#7bbf6f 45%,var(--teal) 100%);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:18px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1{font-family:"Archivo",system-ui,sans-serif;line-height:1.04;margin:0;letter-spacing:-.01em;text-transform:uppercase;font-weight:900;}
+  a{color:inherit;}
+  img{display:block;max-width:100%;}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px;}
+  header.nav{position:sticky;top:0;z-index:20;background:rgba(251,250,246,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:92px;max-width:1180px;margin:0 auto;padding:0 24px;}
+  .nav-logo img{height:54px;width:auto;}
+  .nav-back{font-family:"Archivo",sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;color:var(--ink-soft);display:inline-flex;align-items:center;gap:8px;}
+  .nav-back:hover{color:var(--coral);}
+  .head{padding:48px 0 10px;}
+  .eyebrow{font-family:"Archivo",sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--teal);margin:0 0 14px;}
+  h1{font-size:clamp(2rem,5vw,3rem);}
+  h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;}
+  .meta{font-family:"Archivo",sans-serif;font-weight:600;font-size:.9rem;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft);margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px 18px;}
+  .meta span{display:inline-flex;align-items:center;gap:8px;}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;}
+  .form-stage{padding:26px 0 70px;}
+  .form-card{background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px -28px rgba(21,48,46,.45);padding:12px;}
+  .jotform-embed{width:100%;border:0;min-height:900px;}
+  footer{background:var(--ink);color:#9fb6b3;padding:28px 0;font-size:.85rem;text-align:center;}
+  footer a{color:#fff;}
+  @media(max-width:600px){ body{font-size:17px;} .nav-logo img{height:42px;} .nav-inner{height:76px;} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html" aria-label="Costa del Sol Golf Party — inicio">
+      <img src="assets/logo-horizontal.png" alt="Costa del Sol Golf Party" />
+    </a>
+    <a class="nav-back" href="index.html">&#8249; Volver</a>
+  </div>
+</header>
+
+<main>
+  <section class="head">
+    <div class="wrap">
+      <p class="eyebrow">Edición 2027</p>
+      <h1>Inscripción <span class="g">Golf Party</span></h1>
+      <p class="meta">
+        <span><span class="dot"></span> 8 de marzo de 2027</span>
+        <span><span class="dot"></span> Centro Nacional de Golf</span>
+        <span><span class="dot"></span> 11:00 – 23:00</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="form-stage">
+    <div class="wrap">
+      <div class="form-card">
+        <iframe
+          id="jotform"
+          class="jotform-embed"
+          title="Formulario de inscripción"
+          src="https://form.jotform.com/263225355710048"
+          allow="geolocation; microphone; camera; fullscreen"
+          scrolling="no"></iframe>
+      </div>
+      <noscript>
+        <p style="margin-top:18px;">Si no ves el formulario, <a href="https://form.jotform.com/263225355710048">ábrelo aquí</a>.</p>
+      </noscript>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    Costa del Sol Golf Party · Organiza JG GOLF 18.0 S.L. · <a href="mailto:info@jgolf18.com">info@jgolf18.com</a>
+  </div>
+</footer>
+
+<!-- Auto-ajuste de altura del formulario de Jotform -->
+<script>
+  window.addEventListener('message', function(e){
+    if(typeof e.data === 'string' && e.data.indexOf('setHeight') === 0){
+      var h = e.data.split(':')[1];
+      var f = document.getElementById('jotform');
+      if(f && h){ f.style.height = parseInt(h,10) + 'px'; }
+    }
+  });
+</script>
+</body>
+</html>
