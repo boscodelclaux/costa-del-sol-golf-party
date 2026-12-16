@@ -157,14 +157,16 @@
   .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
   .fact{
     background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);
-    border-radius:18px;padding:26px 24px;min-height:168px;display:flex;flex-direction:column;
+    border-radius:18px;padding:26px 24px;min-height:190px;display:flex;flex-direction:column;
   }
   .fact .ico{font-family:"Archivo",sans-serif;font-weight:900;font-size:1rem;color:var(--teal);letter-spacing:.12em;}
-  .fact h3{font-size:1.15rem;font-weight:800;margin:14px 0 8px;text-transform:uppercase;color:#fff;}
+  .fact h3{font-size:1.05rem;font-weight:700;margin:14px 0 10px;min-height:2.2em;text-transform:uppercase;color:#cdddd9;}
   .fact .val{
-    margin-top:auto;font-family:"Archivo",sans-serif;font-weight:600;font-size:.82rem;
-    letter-spacing:.05em;text-transform:uppercase;color:#9fb6b3;
-    border-top:1px dashed rgba(255,255,255,.22);padding-top:12px;
+    margin-top:18px;font-family:"Archivo",sans-serif;font-weight:900;
+    font-size:clamp(1.3rem,2.4vw,1.7rem);line-height:1.05;letter-spacing:-.01em;
+    text-transform:uppercase;
+    border-top:1px dashed rgba(255,255,255,.22);padding-top:14px;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
   }
   a.fact{text-decoration:none;cursor:pointer;transition:transform .18s ease,border-color .18s ease,background .18s ease;}
   a.fact:hover{transform:translateY(-3px);border-color:var(--teal);background:rgba(42,167,155,.10);}
@@ -190,7 +192,7 @@
 
   /* ---------- SPONSORS ---------- */
   #patrocinadores{background:var(--sand);}
-  .sponsor-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:8px;}
+  .sponsor-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-top:8px;}
   .sponsor-slot{
     aspect-ratio:3/2;border:1px solid var(--line);border-radius:14px;background:#fff;
     display:flex;align-items:center;justify-content:center;padding:22px;
@@ -231,7 +233,7 @@
   @media(max-width:920px){
     .facts{grid-template-columns:repeat(2,1fr);}
     .gallery{grid-template-columns:repeat(2,1fr);}
-    .sponsor-grid{grid-template-columns:repeat(2,1fr);}
+    .sponsor-grid{grid-template-columns:repeat(3,1fr);}
   }
   /* --- la cabecera colapsa a menú hamburguesa --- */
   @media(max-width:860px){
@@ -406,6 +408,7 @@
         <div class="sponsor-slot"><img src="assets/patrocinadores/benahavis.svg" alt="Ayuntamiento de Benahavís" loading="lazy" /></div>
         <div class="sponsor-slot"><img src="assets/patrocinadores/mancomunidad.jpg" alt="Mancomunidad de Municipios Costa del Sol Occidental" loading="lazy" /></div>
         <div class="sponsor-slot"><img src="assets/patrocinadores/marbella-deportes.jpg" alt="Excmo. Ayuntamiento de Marbella — Deportes" loading="lazy" /></div>
+        <div class="sponsor-slot"><img src="assets/patrocinadores/ciudad-malaga.png" alt="Ayuntamiento de Málaga — Ciudad de Málaga" loading="lazy" /></div>
       </div>
       <p class="sponsor-note">¿Te interesa asociar tu marca al Costa del Sol Golf Party? Escríbenos a <a href="#contacto">contacto</a> y lo vemos.</p>
     </div>
